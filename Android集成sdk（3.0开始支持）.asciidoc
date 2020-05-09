@@ -6,7 +6,7 @@
 ### -引入基础包（必要）
 - sdk必要基础文件
 
-<table><tr><td >功能</td><td>包含文件</td></tr><tr><td rowspan="2">凤飞sdk基础功能</td><td>ffcore-release.aar</td></tr><tr><td>ffplatform_fengfei-release.aar</td></tr></table>
+<table><tr><td>功能</td><td>包含文件</td></tr><tr><td rowspan="2">凤飞sdk基础功能</td><td>ffcore-release.aar</td></tr><tr><td>ffplatform_fengfei-release.aar</td></tr></table>
 
 - 配置build.gradle
 
@@ -92,7 +92,7 @@ public class MyApplication extends Application {
 ### -集成广告类型（至少一个）
 - 根据集成需要引入对应文件
 
-<table><tr><td >功能</td><td>包含文件</td></tr><tr><td>Banner广告</td><td>ffbanner-release.aar</td></tr><tr><td>全屏视频广告</td><td>fffullscreenvideo-release.aar</td></tr><tr><td>原生信息流广告</td><td rowspan="2">ffnative-release.aar</td></tr><tr><td>模板信息流广告</td></tr><tr><td>开屏广告</td><td>ffsplash-release.aar</td></tr><tr><td>插屏广告</td><td>ffinsert-release.aar</td></tr><tr><td>激励视频广告</td><td>ffrewardvideo-release.aar</td></tr><tr><td>竖版视频广告</td><td>ffdrawvideo-release.aar</td></tr><tr><td>贴片广告</td><td>ffstickvideo-release.aar</td></tr></table>
+<table><tr><td>功能</td><td>包含文件</td></tr><tr><td>Banner广告</td><td>ffbanner-release.aar</td></tr><tr><td>全屏视频广告</td><td>fffullscreenvideo-release.aar</td></tr><tr><td>原生信息流广告</td><td rowspan="2">ffnative-release.aar</td></tr><tr><td>模板信息流广告</td></tr><tr><td>开屏广告</td><td>ffsplash-release.aar</td></tr><tr><td>插屏广告</td><td>ffinsert-release.aar</td></tr><tr><td>激励视频广告</td><td>ffrewardvideo-release.aar</td></tr><tr><td>竖版视频广告</td><td>ffdrawvideo-release.aar</td></tr><tr><td>贴片广告</td><td>ffstickvideo-release.aar</td></tr></table>
 
 ------------
 

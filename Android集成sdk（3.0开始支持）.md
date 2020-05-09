@@ -6,7 +6,11 @@
 ### -引入基础包（必要）
 - sdk必要基础文件
 
-<table><tr><td>功能</td><td>包含文件</td></tr><tr><td rowspan="2">凤飞sdk基础功能</td><td>ffcore-release.aar</td></tr><tr><td>ffplatform_fengfei-release.aar</td></tr></table>
+<table>
+<tr><td>功能</td><td>包含文件</td></tr>
+<tr><td rowspan="2">凤飞sdk基础功能</td><td>ffcore-release.aar</td></tr>
+<tr><td>ffplatform_fengfei-release.aar</td></tr>
+</table>
 
 - 配置build.gradle
 

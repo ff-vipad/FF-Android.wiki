@@ -201,7 +201,6 @@ dependencies {
     implementation fileTree(include: ['*.jar', '*.aar'], dir: 'libs')
     implementation 'com.android.support:support-v4:28.0.0'
     implementation 'com.android.support:appcompat-v7:28.0.0'
-    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.6'
 }
 ```
 

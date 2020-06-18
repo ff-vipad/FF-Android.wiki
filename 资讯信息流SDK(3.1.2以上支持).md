@@ -4,7 +4,7 @@
 ```
 FFInformationApi api = new FFInformationApi(this, BuildConfig.appId, new InformationFlowListener());
 ```
-- 备注：资讯信息流依赖原生信息流广告，需要引入相关文件。
+- 注：资讯信息流依赖原生信息流广告，需要引入相关文件。
 
 ##### 2、回调
 ```

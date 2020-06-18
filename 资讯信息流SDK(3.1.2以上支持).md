@@ -91,22 +91,92 @@ api.loadInformationFlow(FFInformationApi.Channel.SPORTS,dataId,action);
 			    //大图
                 return 2;
             }
+			if ("ad".equals(data.view)) {
+                return 3;
+            }
             return super.getItemViewType(position);
         }
 ```
+
+##### 6、获取频道
+```
+ FFInformationApi.loadInformationChannels(this, dataid, new InformationChannelListener() {
+            @Override
+            public void onInformationChannelLoaded(List<InformationChannelData> channels) {
+                if(channels == null|| channels.isEmpty()){
+                    Toast.makeText(InformationTabActivity.this,"获取频道列表为空",Toast.LENGTH_LONG).show();
+                    return;
+                }
+                channelDatas  = channels;
+
+            }
+
+            @Override
+            public void onInformationChannelError(int errorCode) {
+                Toast.makeText(InformationTabActivity.this,"获取频道列表失败",Toast.LENGTH_LONG).show();
+            }
+        });
+```
+##### 7、添加广告
+```
+convertView = api.getAdContainer(data, new FFNativeLoadListener() {
+                        @Override
+                        public void onNativeAdReceived(ArrayList<FFNativeInfo> infoArrayList) {
+                            if (infoArrayList == null || infoArrayList.isEmpty()) {
+                                return;
+                            }
+                            api.renderAd(data, getAdView(infoArrayList.get(0)), new FFNativeShowListener() {
+                                @Override
+                                public void onNativeAdShowFail(String failReason) {
+                                    FFAdLogger.i("InformationFragment-onNativeAdShowFail:" + failReason);
+                                }
+
+                                @Override
+                                public void onNativeAdClicked() {
+                                    FFAdLogger.i("InformationFragment-onNativeAdClicked");
+                                }
+
+                                @Override
+                                public void onNativeAdExposured() {
+                                    FFAdLogger.i("InformationFragment-onNativeAdExposured");
+                                }
+                            });
+                        }
+
+                        @Override
+                        public void onNativeAdReceiveFailed(String failReason) {
+                            FFAdLogger.i("InformationFragment-onNativeAdReceiveFailed:" + failReason);
+                        }
+
+                        @Override
+                        public void onDownloadStatusChange(int status) {
+
+                        }
+                    });
+                }
+return convertView；
+```
+
 ------------
 #### -API
 
+-  com.fengfei.ffadsdk.AdViews.informationflow.InformationChannelData
+
+|字段|类型|注释|
+|:----      |:-------       |:--- |
+|cname      |String       |频道名称 |
+|cid  |String       |频道id |
+------------
 -  com.fengfei.ffadsdk.AdViews.informationflow.InformationFlowData
 
 |字段|类型|注释|
 |:----      |:-------       |:--- |
 |title      |String       |资讯标题 |
 |thumbnail  |String       |资讯图片 |
-|view       |String       |展示样式（titleimg，slideimg，bigimg）   |
+|view       |String       |展示样式（titleimg，slideimg，bigimg，ad）   |
 |iimage     |List<String> |样式slideimg时展示的图片列表   |
 
-- 备注：titleimg图文，slideimg3图，bigimg大图
+- 备注：titleimg图文，slideimg3图，bigimg大图，ad广告
 
 ------------
 -  com.fengfei.ffadsdk.AdViews.informationflow.FFInformationApi
@@ -119,6 +189,10 @@ api.loadInformationFlow(FFInformationApi.Channel.SPORTS,dataId,action);
 |onClick(View view, InformationFlowData data)     |void |添加点击 |
 |onScrolledExpouse(View listView)     |void |滚动监听曝光 |
 |loadInformationFlow(String channel, String dataId,String action)  |void |请求数据（频道，内容id，动作） |
+|loadInformationChannels(Context context,String dataid, InformationChannelListener channelListener)  |void |请求频道 |
+|getAdContainer(InformationFlowData data，FFNativeLoadListener listener)  |View |获取广告容器|
+|renderAd(InformationFlowData data，View adView,FFNativeShowListener listener)  |void |展示广告|
+|isCurrentAd(InformationFlowData data)  |boolean |广告id是否变化|
 
 ------------
 -  com.fengfei.ffadsdk.AdViews.informationflow.InformationFlowListener
@@ -128,3 +202,11 @@ api.loadInformationFlow(FFInformationApi.Channel.SPORTS,dataId,action);
 |onInformationFlowLoaded(List datas) |   数据回调    | |
 |onNoInformation() |   未获取到    | |
 |onInformationFlowError(int errorCode) |   获取数据错误    |参考错误码 |
+
+------------
+-  com.fengfei.ffadsdk.AdViews.informationflow.InformationChannelListener
+
+|方法|说明|注释|
+|:----      |:-------       |:--- |
+|onInformationChannelLoaded(List datas) |   数据回调    | |
+|onInformationChannelError(int errorCode) |   获取数据错误    |参考错误码 |

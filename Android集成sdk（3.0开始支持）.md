@@ -243,7 +243,7 @@ android:grantUriPermissions="true">
 
 ```
 ffplatform_sigmob-release.aar
-windAdSigMob-2.13.1.jar
+windAdSigMob-2.18.2.aar
 ```
 
 - 配置AndroidManifest.xml
@@ -447,4 +447,31 @@ screenSize|screenLayout"
 -keep class com.iab.** {*;}
 -dontwarn com.iab.**
 
+```
+##### -奕池
+- 集成文件
+
+```
+ffplatform_rus-release.aar
+russdk-26.aar
+```
+
+- 混淆配置
+
+```
+#奕池（当前版本aar已经集成了混淆配置）
+```
+
+##### -unityad
+- 集成文件
+
+```
+ffplatform_unityad-release.aar
+unity-ads.aar
+```
+
+- 混淆配置
+
+```
+#unityad（当前版本aar已经集成了混淆配置）
 ```

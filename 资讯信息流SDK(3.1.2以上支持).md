@@ -191,10 +191,10 @@ return convertView；
 |onScrolledExpouse(View listView)     |void |滚动监听曝光 |
 |loadInformationFlow(String channel, String dataId,String action)  |void |请求数据（频道，内容id，动作） |
 |loadInformationChannels(Context context,String dataid, InformationChannelListener channelListener)  |void |请求频道 |
-|getAdContainer(InformationFlowData data，FFNativeLoadListener listener)  |View |获取广告容器|
+|getAdContainer(InformationFlowData data，FFNativeLoadListener listener)  |FFNativeViewContainer|获取广告容器|
 |renderAd(InformationFlowData data，View adView,FFNativeShowListener listener)  |void |展示广告|
 |isCurrentAd(InformationFlowData data)  |boolean |广告id是否变化|
-
+|setAdContainer(InformationFlowData data,FFNativeViewContainer container,FFNativeLoadListener listener)  |void |设置广告容器|
 ------------
 -  com.fengfei.ffadsdk.AdViews.informationflow.InformationFlowListener
 

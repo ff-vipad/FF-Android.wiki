@@ -80,6 +80,7 @@ public class MyApplication extends Application {
 -keep public class * extends android.support.v4.**
 -keep interface android.support.v4.** { *; }
 -keep class android.support.v4.** { *; }
+-keep class android.support.design.widget.**{ *; }
 -keep class com.fengfei.ffadsdk.AdViews.** { *; }
 -keep class com.fengfei.ffadsdk.Common.Constants.** { *; }
 -keep class com.fengfei.ffadsdk.Common.Util.** { *; }
@@ -97,7 +98,7 @@ public class MyApplication extends Application {
 ### -集成广告类型（至少一个）
 - 根据集成需要引入对应文件
 
-<table><tr><td>功能</td><td>包含文件</td></tr><tr><td>Banner广告</td><td>ffbanner-release.aar</td></tr><tr><td>全屏视频广告</td><td>fffullscreenvideo-release.aar</td></tr><tr><td>原生信息流广告</td><td rowspan="2">ffnative-release.aar</td></tr><tr><td>模板信息流广告</td></tr><tr><td>开屏广告</td><td>ffsplash-release.aar</td></tr><tr><td>插屏广告</td><td>ffinsert-release.aar</td></tr><tr><td>激励视频广告</td><td>ffrewardvideo-release.aar</td></tr><tr><td>竖版视频广告</td><td>ffdrawvideo-release.aar</td></tr><tr><td>贴片广告</td><td>ffstickvideo-release.aar</td></tr></table>
+<table><tr><td>功能</td><td>包含文件</td></tr><tr><td>Banner广告</td><td>ffbanner-release.aar</td></tr><tr><td>全屏视频广告</td><td>fffullscreenvideo-release.aar</td></tr><tr><td>原生信息流广告</td><td rowspan="2">ffnative-release.aar</td></tr><tr><td>模板信息流广告</td></tr><tr><td>开屏广告</td><td>ffsplash-release.aar</td></tr><tr><td>插屏广告</td><td>ffinsert-release.aar</td></tr><tr><td>激励视频广告</td><td>ffrewardvideo-release.aar</td></tr><tr><td>竖版视频广告</td><td>ffdrawvideo-release.aar</td></tr><tr><td>贴片广告</td><td>ffstickvideo-release.aar</td></tr><tr><td>资讯内容</td><td>ffinformation-release.aar(依赖ffnative-release.aar)</td></tr></table>
 
 ------------
 
@@ -108,7 +109,7 @@ public class MyApplication extends Application {
 - 集成文件
 
 ```
-Baidu_MobAds_SDK-release.aar
+Baidu_MobAds_SDK5.83-release.aar
 ffplatform_baidu-release.aar
 ```
 - 配置AndroidManifest.xml
@@ -156,7 +157,7 @@ ffplatform_baidu-release.aar
 
 ```
 ffplatform_gdt-release.aar
-GDTSDK.unionNormal.4.176.1046.aar
+GDTSDK.unionNormal.4.211.1081.aar
 ```
 
 - 配置AndroidManifest.xml
@@ -170,14 +171,14 @@ GDTSDK.unionNormal.4.176.1046.aar
     android:grantUriPermissions="true">
 <meta-data
     android:name="android.support.FILE_PROVIDER_PATHS"
-    android:resource="@xml/gdt_inmobi_file_path" />
+    android:resource="@xml/gdt_inmobi_xiaomi_file_path" />
 </provider>
 ```
 
 - 配置xml
 
 ```
-将/res/xml下的gdt_inmobi_file_path.xml复制到工程
+将/res/xml下的gdt_inmobi_xiaomi_file_path.xml复制到工程
 ```
 
 - 混淆配置
@@ -191,18 +192,9 @@ GDTSDK.unionNormal.4.176.1046.aar
 
 ```
 ffplatform_csj-release.aar
-open_ad_sdk_2.7.5.2.aar
+open_ad_sdk_2.9.5.8.aar
 ```
 
-- 配置build.gradle
-
-```
-dependencies {
-    implementation fileTree(include: ['*.jar', '*.aar'], dir: 'libs')
-    implementation 'com.android.support:support-v4:28.0.0'
-    implementation 'com.android.support:appcompat-v7:28.0.0'
-}
-```
 
 - 配置AndroidManifest.xml
 
@@ -416,17 +408,17 @@ screenSize|screenLayout"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/gdt_inmobi_file_path" />
+                android:resource="@xml/gdt_inmobi_xiaomi_file_path" />
      </provider>
 
 </application>
 ```
-注：和广点通使用同一个provider，同时引入只需声明一次避免冲突
+注：和广点通、xiaomi使用同一个provider，同时引入只需声明一次避免冲突
 
 - 配置xml
 
 ```
-将/res/xml下的gdt_inmobi_file_path.xml复制到工程
+将/res/xml下的gdt_inmobi_xiaomi_file_path.xml复制到工程
 ```
 
 - 混淆配置
@@ -448,6 +440,7 @@ screenSize|screenLayout"
 -dontwarn com.iab.**
 
 ```
+------------
 ##### -奕池
 - 集成文件
 
@@ -461,7 +454,7 @@ russdk-26.aar
 ```
 #奕池（当前版本aar已经集成了混淆配置）
 ```
-
+------------
 ##### -unityad
 - 集成文件
 
@@ -474,4 +467,72 @@ unity-ads.aar
 
 ```
 #unityad（当前版本aar已经集成了混淆配置）
+```
+
+------------
+
+##### -小米（仅在小米系统生效）
+- 集成文件
+
+```
+ffplatform_xiaomi-release.aar
+mimo-ad-sdk5.0.1.aar
+```
+
+- 配置build.gradle
+
+```
+compileOptions {
+        sourceCompatibility 1.8
+        targetCompatibility 1.8
+}
+dependencies {
+    implementation fileTree(include: ['*.jar', '*.aar'], dir: 'libs')
+    implementation 'com.google.code.gson:gson:2.8.5'
+}
+```
+
+- 配置AndroidManifest.xml
+
+```
+<uses-sdk tools:overrideLibrary="com.miui.zeus.mimo.sdk"/>
+<application
+    ...
+    android:networkSecurityConfig="@xml/network_security_config" >
+<!-- xiaomi -->
+	<provider
+           android:name="android.support.v4.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/gdt_inmobi_xiaomi_file_path" />
+     </provider>
+
+</application>
+```
+注：和广点通、inmobi使用同一个provider，同时引入只需声明一次避免冲突
+
+- 配置xml
+
+```
+将/res/xml下的gdt_inmobi_xiaomi_file_path.xml复制到工程
+将/res/xml下的network_security_config.xml复制到工程
+```
+
+
+- 混淆配置
+
+```
+# mimo SDK
+-keep class com.miui.zeus.mimo.sdk.** { *; }
+-keep class com.miui.analytics.** { *; }
+-keep class com.xiaomi.analytics.* { public protected *; }
+-keep class * extends android.os.IInterface{    *; }
+# gson
+-keep class com.google.gson.examples.android.model.** { <fields>; }
+-keep class * implements com.google.gson.TypeAdapterFactory
+-keep class * implements com.google.gson.JsonSerializer
+-keep class * implements com.google.gson.JsonDeserializer
+
 ```

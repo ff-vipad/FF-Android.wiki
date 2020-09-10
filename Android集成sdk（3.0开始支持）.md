@@ -61,12 +61,12 @@ public class MyApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-//            try {
-//                //msasdk初始化 , 没有msa忽略
-//                com.bun.miitmdid.core.JLibrary.InitEntry(this);
-//            } catch (Throwable e) {
-//                e.printStackTrace();
-//            }
+            try {
+                //msasdk初始化 , 没有msa忽略
+                com.bun.miitmdid.core.JLibrary.InitEntry(this);
+            } catch (Throwable e) {
+                e.printStackTrace();
+            }
         FFAdInitConfig.init(this, BuildConfig.appId,"test channel");
 		//FFAdLogger.openDebugLog();//打开debug日志，上线时注释掉
     }
@@ -109,15 +109,17 @@ public class MyApplication extends Application {
 - 集成文件
 
 ```
-Baidu_MobAds_SDK5.83-release.aar
+Baidu_MobAds_SDK5.89-release.aar
 ffplatform_baidu-release.aar
+msa_mdid_1.0.13.aar
 ```
+注：请参考[MSA官⽅](http://msa-alliance.cn/col.jsp?id=120 "MSA官⽅")⽂档，加⼊必要的supplierConfig.json⽂件到assets⽬录
 - 配置AndroidManifest.xml
 
 ```
 <!--百度-->
 <provider
-    android:name="com.baidu.mobads.openad.FileProvider"
+    android:name="com.baidu.mobads.openad.BdFileProvider"
     android:authorities="${packageName}.bd.provider"
     android:exported="false"
     android:grantUriPermissions="true">
@@ -142,14 +144,15 @@ ffplatform_baidu-release.aar
 ```
 #百度
 -keepclassmembers class * extends android.app.Activity {
- public void *(android.view.View);
+   public void *(android.view.View);
 }
 -keepclassmembers enum * {
- public static **[] values();
- public static ** valueOf(java.lang.String);
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
 }
 -keep class com.baidu.mobads.** { *; }
 -keep class com.baidu.mobad.** { *; }
+-keep class com.bun.miitmdid.core.** {*;}
 ```
 ------------
 ##### -广点通
@@ -192,7 +195,7 @@ GDTSDK.unionNormal.4.211.1081.aar
 
 ```
 ffplatform_csj-release.aar
-open_ad_sdk_2.9.5.8.aar
+open_ad_sdk3.2.0.4.aar
 ```
 
 
@@ -235,14 +238,16 @@ android:grantUriPermissions="true">
 
 ```
 ffplatform_sigmob-release.aar
-windAdSigMob-2.18.2.aar
+windAdSigMob-2.20.0.aar
 ```
 
 - 配置AndroidManifest.xml
 
 ```
 <!--sigmob-->
+
 <provider
+<!--androidsupport使用-->
 android:name="com.sigmob.sdk.SigmobFileProvider"
 android:authorities="${applicationId}.sigprovider"
 android:exported="false"
@@ -251,6 +256,15 @@ android:grantUriPermissions="true">
     android:name="android.support.FILE_PROVIDER_PATHS"
     android:resource="@xml/sigmob_provider_paths"/>
 </provider>
+<!--androidx使用-->
+<!--<provider
+     android:name="com.sigmob.sdk.SigmobXFileProvider"
+     android:authorities="${applicationId}.sigprovider"
+     android:exported="false"
+     android:grantUriPermissions="true">
+     <meta-data android:name="android.support.FILE_PROVIDER_PATHS"
+     android:resource="@xml/sigmob_provider_paths"/>
+</provider>-->
 <activity android:name="com.sigmob.sdk.base.common.AdActivity"
 android:theme="@android:style/Theme.DeviceDefault"
 android:configChanges="keyboardHidden|orientation|screenSize" />
@@ -270,88 +284,7 @@ android:configChanges="keyboardHidden|orientation|screenSize" />
 -dontwarn com.sigmob.**
 -keep class com.sigmob.**.**{*;}
 ```
-------------
-##### -mobvista
-- 集成文件
 
-```
-ffplatform_mobvista-release.aar
-mintegral_chinacommon.aar
-mintegral_interstitialvideo.aar
-mintegral_mtgdownloads.aar
-mintegral_mtgjscommon.aar
-mintegral_playercommon.aar
-mintegral_reward.aar
-mintegral_videocommon.aar
-mintegral_videojs.aar
-mintegral_alphab.aar
-```
-
-- 配置AndroidManifest.xml
-
-```
-<application
-    ...
-    android:hardwareAccelerated="true">
-<!-- MobVista -->
-<activity
-android:name="com.mintegral.msdk.reward.player.MTGRewardVideoActivity"
-android:configChanges="orientation|keyboardHidden|screenSize"
-android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
-<activity
-android:name="com.mintegral.msdk.activity.MTGCommonActivity"
-android:configChanges="keyboard|orientation"
-android:screenOrientation="portrait"
-android:exported="true"
-android:theme="@android:style/Theme.Translucent.NoTitleBar">
-</activity>
-    <!--国内流量版本必需，海外版本可以不添加-->
-<receiver android:name="com.mintegral.msdk.click.AppReceiver" >
-<intent-filter>
-    <action android:name="android.intent.action.PACKAGE_ADDED" />
-    <data android:scheme="package" />
-</intent-filter>
-</receiver>
-    <!--国内流量必需，海外版本可以不添加-->
-<service android:name="com.mintegral.msdk.shell.MTGService" >
-<intent-filter>
-    <action android:name="com.mintegral.msdk.download.action" />
-</intent-filter>
-</service>
-<provider
-android:name="com.mintegral.msdk.base.utils.MTGFileProvider"
-android:authorities="${applicationId}.mtgFileProvider"
-android:exported="false"
-android:grantUriPermissions="true">
-<meta-data
-    android:name="android.support.FILE_PROVIDER_PATHS"
-    android:resource="@xml/mtg_provider_paths"/>
-</provider>
-
-</application>
-
-
-```
-
-- 配置xml
-
-```
-将/res/xml下的mtg_provider_paths.xml复制到工程
-```
-
-- 混淆配置
-
-```
-#mobvista
--keepattributes Signature
--keepattributes *Annotation*
--keep class com.mintegral.** {*; }
--keep interface com.mintegral.** {*; }
--dontwarn com.mintegral.**
--keep class **.R$* { public static final int mintegral*; }
--keep class com.alphab.** {*; }
--keep interface com.alphab.** {*; }
-```
 
 ------------
 ##### -inmobi

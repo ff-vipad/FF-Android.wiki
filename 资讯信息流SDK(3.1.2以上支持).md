@@ -176,6 +176,7 @@ return convertView；
 |:----      |:-------       |:--- |
 |title      |String       |资讯标题 |
 |thumbnail  |String       |资讯图片 |
+|source     |String       |资讯来源 |
 |view       |String       |展示样式（titleimg，slideimg，bigimg，ad，singletitle）   |
 |iimage     |List<String> |样式slideimg时展示的图片列表   |
 

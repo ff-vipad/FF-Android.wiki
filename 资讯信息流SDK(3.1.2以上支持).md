@@ -91,8 +91,11 @@ api.loadInformationFlow(FFInformationApi.Channel.SPORTS,dataId,action);
 			    //大图
                 return 2;
             }
-			if ("ad".equals(data.view)) {
+		if ("ad".equals(data.view)) {
                 return 3;
+            }
+               if("singletitle".equals(data.view)){
+                return 4;
             }
             return super.getItemViewType(position);
         }

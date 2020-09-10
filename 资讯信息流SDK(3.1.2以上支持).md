@@ -176,10 +176,10 @@ return convertView；
 |:----      |:-------       |:--- |
 |title      |String       |资讯标题 |
 |thumbnail  |String       |资讯图片 |
-|view       |String       |展示样式（titleimg，slideimg，bigimg，ad）   |
+|view       |String       |展示样式（titleimg，slideimg，bigimg，ad，singletitle）   |
 |iimage     |List<String> |样式slideimg时展示的图片列表   |
 
-- 备注：titleimg图文，slideimg3图，bigimg大图，ad广告
+- 备注：titleimg图文，slideimg3图，bigimg大图，ad广告，singletitle置顶
 
 ------------
 -  com.fengfei.ffadsdk.AdViews.informationflow.FFInformationApi

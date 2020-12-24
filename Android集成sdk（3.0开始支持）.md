@@ -109,7 +109,7 @@ public class MyApplication extends Application {
 - 集成文件
 
 ```
-Baidu_MobAds_SDK5.89-release.aar
+Baidu_MobAds_SDK5.95-release.aar
 ffplatform_baidu-release.aar
 msa_mdid_1.0.13.aar
 ```
@@ -160,7 +160,7 @@ msa_mdid_1.0.13.aar
 
 ```
 ffplatform_gdt-release.aar
-GDTSDK.unionNormal.4.211.1081.aar
+GDTSDK.unionNormal.4.294.1164.aar
 ```
 
 - 配置AndroidManifest.xml
@@ -168,21 +168,16 @@ GDTSDK.unionNormal.4.211.1081.aar
 ```
 <!--广点通-->
 <provider
-    android:name="android.support.v4.content.FileProvider"
-    android:authorities="${applicationId}.fileprovider"
-    android:exported="false"
-    android:grantUriPermissions="true">
-<meta-data
-    android:name="android.support.FILE_PROVIDER_PATHS"
-    android:resource="@xml/gdt_inmobi_xiaomi_file_path" />
-</provider>
+            android:name="com.qq.e.comm.GDTFileProvider"
+            android:authorities="${applicationId}.gdt.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/gdt_file_path" />
+        </provider>
 ```
 
-- 配置xml
-
-```
-将/res/xml下的gdt_inmobi_xiaomi_file_path.xml复制到工程
-```
 
 - 混淆配置
 
@@ -195,7 +190,7 @@ GDTSDK.unionNormal.4.211.1081.aar
 
 ```
 ffplatform_csj-release.aar
-open_ad_sdk3.2.0.4.aar
+open_ad_sdk3.3.0.1.aar
 ```
 
 
@@ -341,12 +336,12 @@ screenSize|screenLayout"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/gdt_inmobi_xiaomi_file_path" />
+                android:resource="@xml/inmobi_xiaomi_file_path" />
      </provider>
 
 </application>
 ```
-注：和广点通、xiaomi使用同一个provider，同时引入只需声明一次避免冲突
+注：和xiaomi使用同一个provider，同时引入只需声明一次避免冲突
 
 - 配置xml
 
@@ -439,12 +434,12 @@ dependencies {
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/gdt_inmobi_xiaomi_file_path" />
+                android:resource="@xml/inmobi_xiaomi_file_path" />
      </provider>
 
 </application>
 ```
-注：和广点通、inmobi使用同一个provider，同时引入只需声明一次避免冲突
+注：和inmobi使用同一个provider，同时引入只需声明一次避免冲突
 
 - 配置xml
 

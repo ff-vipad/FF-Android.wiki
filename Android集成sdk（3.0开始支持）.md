@@ -109,7 +109,7 @@ public class MyApplication extends Application {
 - 集成文件
 
 ```
-Baidu_MobAds_SDK5.95-release.aar
+Baidu_MobAds_SDK5.97-release.aar
 ffplatform_baidu-release.aar
 msa_mdid_1.0.13.aar
 ```
@@ -160,7 +160,7 @@ msa_mdid_1.0.13.aar
 
 ```
 ffplatform_gdt-release.aar
-GDTSDK.unionNormal.4.294.1164.aar
+GDTSDK.unionNormal.4.332.1202.aar
 ```
 
 - 配置AndroidManifest.xml
@@ -190,7 +190,7 @@ GDTSDK.unionNormal.4.294.1164.aar
 
 ```
 ffplatform_csj-release.aar
-open_ad_sdk3.3.0.1.aar
+open_ad_sdk3501.aar
 ```
 
 
@@ -233,7 +233,7 @@ android:grantUriPermissions="true">
 
 ```
 ffplatform_sigmob-release.aar
-windAdSigMob-2.20.0.aar
+windAdSigMob-2.25.2.aar
 ```
 
 - 配置AndroidManifest.xml
@@ -281,107 +281,6 @@ android:configChanges="keyboardHidden|orientation|screenSize" />
 ```
 
 
-------------
-##### -inmobi
-- 集成文件
-
-```
-ffplatform_inmobi-release.aar
-InMobi-7.4.3.jar
-msa_mdid_1.0.13.aar
-/arm64-v8a/libIMMMASignature.so
-/armeabi/libIMMMASignature.so
-/armeabi-v7a/libIMMMASignature.so
-```
-注：请参考[MSA官⽅](http://msa-alliance.cn/col.jsp?id=120 "MSA官⽅")⽂档，加⼊必要的supplierConfig.json⽂件到assets⽬录
-
-- 配置build.gradle
-
-```
-android {
-	defaultConfig {
-	   multiDexEnabled true
-	}
-	sourceSets {
-        main {
-            jniLibs.srcDirs = ["libs"]
-            jni.srcDirs = []
-        }
-    }
-}
-dependencies {
-    implementation fileTree(include: ['*.jar', '*.aar'], dir: 'libs')
-    implementation 'com.android.support:multidex:1.0.2'
-    implementation 'com.squareup.picasso:picasso:2.5.2'
-}
-```
-- 配置AndroidManifest.xml
-
-```
-<application
-    ...
-    android:hardwareAccelerated="true">
-<!-- Inmobi -->
-        <activity
-            android:name="com.inmobi.rendering.InMobiAdActivity"        android:configChanges="keyboardHidden|orientation|keyboard|smallestScreenSize|
-screenSize|screenLayout"
-            android:hardwareAccelerated="true"
-            android:resizeableActivity="false"
-            android:theme="@android:style/Theme.NoTitleBar" />
-        <service android:name="com.inmobi.ads.ApkDownloader$ApkDownloadService"
-            android:enabled="true"/>
-	<provider
-           android:name="android.support.v4.content.FileProvider"
-            android:authorities="${applicationId}.fileprovider"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/inmobi_xiaomi_file_path" />
-     </provider>
-
-</application>
-```
-注：和xiaomi使用同一个provider，同时引入只需声明一次避免冲突
-
-- 配置xml
-
-```
-将/res/xml下的gdt_inmobi_xiaomi_file_path.xml复制到工程
-```
-
-- 混淆配置
-
-```
-#inmobi
--keepattributes SourceFile,LineNumberTable
--keep class com.inmobi.** { *; }
--dontwarn com.inmobi.**
--dontwarn com.squareup.picasso.**
-#skip the Picasso library classes
--keep class com.squareup.picasso.** {*;}
--dontwarn com.squareup.picasso.**
--dontwarn com.squareup.okhttp.**
-#skip AVID classes
--keep class com.integralads.avid.library.** {*;}
-#skip IAB classes
--keep class com.iab.** {*;}
--dontwarn com.iab.**
-
-```
-------------
-##### -奕池
-- 集成文件
-
-```
-ffplatform_rus-release.aar
-russdk-26.aar
-```
-
-- 混淆配置
-
-```
-#奕池（当前版本aar已经集成了混淆配置）
-```
 ------------
 ##### -unityad
 - 集成文件

@@ -5,12 +5,7 @@
 ## -集成
 ### -引入基础包（必要）
 - sdk必要基础文件
-
-<table>
-<tr><td>功能</td><td>包含文件</td></tr>
-<tr><td rowspan="2">凤飞sdk基础功能</td><td>ffcore-release.aar</td></tr>
-<tr><td>ffplatform_fengfei-release.aar</td></tr>
-</table>
+<table><tr><td>功能</td><td>包含文件</td></tr><tr><td rowspan="2">凤飞sdk基础功能</td><td>ffcore-release.aar</td></tr><tr><td>ffplatform_fengfei-release.aar</td></tr></table>
 
 - 配置build.gradle
 
@@ -61,13 +56,13 @@ public class MyApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-            try {
-                //msasdk初始化 , 没有msa忽略
-                com.bun.miitmdid.core.JLibrary.InitEntry(this);
-            } catch (Throwable e) {
-                e.printStackTrace();
-            }
-        FFAdInitConfig.init(this, BuildConfig.appId,"test channel");
+//            try {
+//                //msasdk初始化 , 没有msa忽略
+//                com.bun.miitmdid.core.JLibrary.InitEntry(this);
+//            } catch (Throwable e) {
+//                e.printStackTrace();
+//            }
+        FFAdInitConfig.init(this, BuildConfig.appId,"test_channel");
 		//FFAdLogger.openDebugLog();//打开debug日志，上线时注释掉
     }
 }
@@ -80,7 +75,6 @@ public class MyApplication extends Application {
 -keep public class * extends android.support.v4.**
 -keep interface android.support.v4.** { *; }
 -keep class android.support.v4.** { *; }
--keep class android.support.design.widget.**{ *; }
 -keep class com.fengfei.ffadsdk.AdViews.** { *; }
 -keep class com.fengfei.ffadsdk.Common.Constants.** { *; }
 -keep class com.fengfei.ffadsdk.Common.Util.** { *; }
@@ -109,50 +103,34 @@ public class MyApplication extends Application {
 - 集成文件
 
 ```
-Baidu_MobAds_SDK5.97-release.aar
+Baidu_MobAds_SDK-release_v9.141.aar
 ffplatform_baidu-release.aar
 msa_mdid_1.0.13.aar
 ```
 注：请参考[MSA官⽅](http://msa-alliance.cn/col.jsp?id=120 "MSA官⽅")⽂档，加⼊必要的supplierConfig.json⽂件到assets⽬录
-- 配置AndroidManifest.xml
 
-```
-<!--百度-->
-<provider
-    android:name="com.baidu.mobads.openad.BdFileProvider"
-    android:authorities="${packageName}.bd.provider"
-    android:exported="false"
-    android:grantUriPermissions="true">
-    <meta-data
-        android:name="android.support.FILE_PROVIDER_PATHS"
-        android:resource="@xml/bd_file_paths" />
-</provider>
-<activity
-    android:name="com.baidu.mobads.AppActivity"
-    android:configChanges="keyboard|keyboardHidden|orientation"
-    android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-```
 
-- 配置xml
-
-```
-将/res/xml下的bd_file_paths.xml复制到工程
-```
 
 - 混淆配置
 
 ```
 #百度
+-ignorewarnings
+-dontwarn com.baidu.mobads.sdk.api.**
 -keepclassmembers class * extends android.app.Activity {
    public void *(android.view.View);
 }
+
 -keepclassmembers enum * {
     public static **[] values();
     public static ** valueOf(java.lang.String);
 }
+
 -keep class com.baidu.mobads.** { *; }
--keep class com.baidu.mobad.** { *; }
--keep class com.bun.miitmdid.core.** {*;}
+-keep class com.style.widget.** {*;}
+-keep class com.component.** {*;}
+-keep class com.baidu.ad.magic.flute.** {*;}
+-keep class com.baidu.mobstat.forbes.** {*;}
 ```
 ------------
 ##### -广点通
@@ -160,7 +138,7 @@ msa_mdid_1.0.13.aar
 
 ```
 ffplatform_gdt-release.aar
-GDTSDK.unionNormal.4.332.1202.aar
+GDTSDK.unionNormal.4.380.1250.aar
 ```
 
 - 配置AndroidManifest.xml
@@ -179,6 +157,7 @@ GDTSDK.unionNormal.4.332.1202.aar
 ```
 
 
+
 - 混淆配置
 
 ```
@@ -190,27 +169,35 @@ GDTSDK.unionNormal.4.332.1202.aar
 
 ```
 ffplatform_csj-release.aar
-open_ad_sdk3501.aar
+open_ad_sdk_3.9.0.0.aar
 ```
 
 
 - 配置AndroidManifest.xml
 
 ```
+<!--必要权限-->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <permission      android:name="${applicationId}.openadsdk.permission.TT_PANGOLIN"
+        android:protectionLevel="signature" />
+
+    <uses-permission android:name="${applicationId}.openadsdk.permission.TT_PANGOLIN" />
+ <!-- 穿山甲3400版本新增：建议添加“query_all_package”权限，穿山甲将通过此权限在Android R系统上判定广告对应的应用是否在用户的app上安装，避免投放错误的广告，以此提高用户的广告体验。若添加此权限，需要在您的用户隐私文档中声明！ -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+
 <!--穿山甲-->
-<provider
-android:name="com.bytedance.sdk.openadsdk.multipro.TTMultiProvider"
-    android:authorities="${applicationId}.TTMultiProvider"
-    android:exported="false" />
-<provider
-android:name="com.bytedance.sdk.openadsdk.TTFileProvider"
-android:authorities="${applicationId}.TTFileProvider"
-android:exported="false"
-android:grantUriPermissions="true">
-<meta-data
-    android:name="android.support.FILE_PROVIDER_PATHS"
-    android:resource="@xml/bu_file_paths" />
-</provider>
+<provider        android:name="com.bytedance.sdk.openadsdk.multipro.TTMultiProvider"
+            android:authorities="${applicationId}.TTMultiProvider"
+            android:exported="false" />
+        <provider
+            android:name="com.bytedance.sdk.openadsdk.TTFileProvider"
+            android:authorities="${applicationId}.TTFileProvider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/bu_file_paths" />
+        </provider>
 ```
 
 - 配置xml
@@ -225,7 +212,10 @@ android:grantUriPermissions="true">
 #穿山甲
 -keep class com.bytedance.sdk.openadsdk.** { *; }
 -keep public interface com.bytedance.sdk.openadsdk.downloadnew.** {*;}
--keep class com.pgl.sys.ces.* {*;}
+-keep class ms.bd.c.**
+-keep class com.bytedance.mobsec.metasec.ml.MS { *;}
+-keep class com.bytedance.embed_dr.** {*;}
+-keep class com.bytedance.embedapplog.** {*;}
 ```
 ------------
 ##### -sigmob
@@ -233,7 +223,7 @@ android:grantUriPermissions="true">
 
 ```
 ffplatform_sigmob-release.aar
-windAdSigMob-2.25.2.aar
+windAd-2.25.2.aar
 ```
 
 - 配置AndroidManifest.xml
@@ -279,7 +269,7 @@ android:configChanges="keyboardHidden|orientation|screenSize" />
 -dontwarn com.sigmob.**
 -keep class com.sigmob.**.**{*;}
 ```
-
+------------
 
 ------------
 ##### -unityad
@@ -298,68 +288,58 @@ unity-ads.aar
 
 ------------
 
-##### -小米（仅在小米系统生效）
+
+
+------------
+##### -快手
 - 集成文件
 
 ```
-ffplatform_xiaomi-release.aar
-mimo-ad-sdk5.0.1.aar
+ffplatform_ksad-release.aar
+kssdk-ad--3.3.13-publishRelease.aar
 ```
 
+- 混淆配置
+
+```
+#快手（当前版本aar已经集成了混淆配置）
+```
+
+------------
+##### -华为(华为手机专用)
+- 集成文件
+
+```
+ffplatform_huawei-release.aar
+```
 - 配置build.gradle
 
 ```
-compileOptions {
-        sourceCompatibility 1.8
-        targetCompatibility 1.8
+buildscript {
+    repositories {
+        google()
+        jcenter()
+        maven {url 'http://developer.huawei.com/repo/'}
+    }
+}
+allprojects {
+    repositories {
+        google()
+        jcenter()
+        maven {url 'http://developer.huawei.com/repo/'}
+    }
 }
 dependencies {
-    implementation fileTree(include: ['*.jar', '*.aar'], dir: 'libs')
-    implementation 'com.google.code.gson:gson:2.8.5'
+    implementation fileTree(include: ['*.jar', '*.aar'], dir: 'lib_huawei')
+    implementation 'com.huawei.hms:ads-lite:13.4.45.308'
 }
-```
-
-- 配置AndroidManifest.xml
-
-```
-<uses-sdk tools:overrideLibrary="com.miui.zeus.mimo.sdk"/>
-<application
-    ...
-    android:networkSecurityConfig="@xml/network_security_config" >
-<!-- xiaomi -->
-	<provider
-           android:name="android.support.v4.content.FileProvider"
-            android:authorities="${applicationId}.fileprovider"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/inmobi_xiaomi_file_path" />
-     </provider>
-
-</application>
-```
-注：和inmobi使用同一个provider，同时引入只需声明一次避免冲突
-
-- 配置xml
-
-```
-将/res/xml下的gdt_inmobi_xiaomi_file_path.xml复制到工程
-将/res/xml下的network_security_config.xml复制到工程
 ```
 
 
 - 混淆配置
 
-```
-# mimo SDK
--keep class com.miui.zeus.mimo.sdk.** { *; }
--keep class com.miui.analytics.** { *; }
--keep class com.xiaomi.analytics.* { public protected *; }
--keep class * extends android.os.IInterface{    *; }
-# gson
--keep class com.google.gson.examples.android.model.** { <fields>; }
--keep class * implements com.google.gson.TypeAdapterFactory
--keep class * implements com.google.gson.JsonSerializer
--keep class * implements com.google.gson.JsonDeserializer
 
+```
+#华为
+-keep class com.huawei.** { *; }
 ```
